@@ -1,0 +1,35 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.kubeconfig
+kubeconfig
+secrets*.yaml
+secrets*.yml
+*.secret
+# Local artifacts and VM images
+*.tar
+*.tar.*
+*.zip
+*.vmdk
+*.vmx
+*.vmem
+*.vmsn
+*.vmss
+*.lck
+*.iso
+*.zst
+*.qcow2
+*.sql.gz
+# Python and tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+groups:
+- name: risk
+  rules:
+  - alert: RiskMetricsUnavailable
+    expr: up{job="risk"} == 0 or risk_db_up == 0
+    for: 20s
+    labels: {severity: critical}
+  - alert: RiskQueueBacklog
+    expr: risk_queue_pending > 30
+    for: 30s
+    labels: {severity: warning}
+  - alert: RiskConsumerReplicaMissing
+    expr: kube_deployment_status_replicas_available{namespace="risk",deployment="consumer"} < 4
+    for: 30s
+    labels: {severity: warning}
+  - alert: RiskNodeNotReady
+    expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+    for: 20s
+    labels: {severity: critical}
